@@ -1,0 +1,648 @@
+//Bloque 1: Ejercicios con Cadenas
+
+//1. Contar caracteres de una frase publicitaria
+// Entrada: La tecnología avanza
+// Salida: La frase tiene 19 caracteres
+
+function moyano(){
+let fra=prompt("Ingrese una frase: ")
+let contador=0 
+
+for(let i=0;i<fra.length;i++){
+    if(fra[i]!=" "){
+        contador+=1
+    }
+}
+console.log("La frase tiene "+ contador+" caracteres")
+}
+moyano()
+
+//2.Contar apariciones de una vocal en un título
+//Entrada: Programación avanzada
+//Salida: La vocal "a"; aparece 5 veces;
+
+function moyano(){
+let fra=prompt("Ingrese una frase: ").toLowerCase()
+let letra=prompt("Ingrese la letra a buscar: ").toLowerCase()
+let contador=0
+
+for(let i=0;i<fra.length;i++){
+    if(fra[i]==letra){
+        contador +=1
+    }
+}
+console.log("La letra "+"'"+letra+"' "+"aparece "+contador+" veces")
+}
+moyano()
+
+
+//3.Invertir un nombre de producto
+//Entrada: "Laptop"
+//Salida: "potpaL"
+
+function moyano(){
+let pro=prompt("Ingrese un producto: ")
+let invertir=""
+for(let i=pro.length-1;i>=0;i--){
+    invertir+=pro[i]
+}
+console.log(invertir)
+}
+moyano()
+
+
+//4.Comparar nombres de ciudades por longitud
+//Entrada: "Milagro" y "Guayaquil"
+//Salida: "La palabra 'Guayaquil' tiene más letras."
+
+function moyano(){
+
+let ciu1=prompt("Ingrese una ciudad: ")
+let ciu2=prompt("Ingrese otra ciudad: ")
+
+let long1=ciu1.length
+let long2=ciu2.length
+
+if(long1>long2){
+    console.log("La ciudad "+ ciu1+" tiene más letras")
+}
+else if(long2>long1){
+    console.log("La ciudad "+ ciu2+" tiene más letras")
+}
+else{
+    console.log("Ambas ciudades tienen la misma cantidad de letras")
+}
+}
+moyano()
+
+
+//5.Obtener iniciales de un cargo profesional
+//Entrada: "Director General Académico"
+//Salida: "D.G.A."
+
+function moyano(){
+let cargo=prompt("Ingrese un cargo: ")
+let iniciales=""
+
+for(let i=0;i<cargo.length;i++){
+    if(i==0 || cargo[i-1]==" "){
+        iniciales += cargo[i].toUpperCase()+ "."
+    }
+}
+console.log(iniciales)
+}
+moyano()
+
+//Bloque 2 (versión con Arreglos del bloque1)
+
+//6. Dado un arreglo con frases publicitarias, contar cuántos caracteres tiene cada una.
+//Entrada:
+//[;"La tecnología avanza";,;"Innovar para crecer" ;"Calidad garantizada"]
+//Salida:
+//";La tecnología avanza"; → 19 caracteres
+
+//"";Innovar para crecer"; → 20 caracteres
+//"";Calidad garantizada"; → 21 caracteres
+
+function moyano(){
+let frases=["La tecnología avanza","Innovar para crecer","Calidad garantizada"]
+
+for(let i=0;i<frases.length;i++){
+    let frase=frases[i]
+    let contador=0
+    
+for(let k=0;k<frase.length;k++){
+    if(frase[k]!=" "){
+        contador+=1
+    }
+}
+console.log(frase+" → "+contador+" caracteres")
+}
+}
+moyano()
+
+
+/*7. Contar apariciones de una vocal en cada título
+Dado un arreglo de títulos y una vocal específica, contar cuántas veces aparece esa
+vocal en cada título.
+Entrada:
+[;Programación avanzada;, ;Desarrollo web;;Análisis de datos;]
+vocal = ;a
+Salida:
+;Programación avanzada; → 5 veces la a
+;Desarrollo ; → 1 vez la a
+;Análisis de datos → 4 veces la a */
+
+
+
+function moyano(){
+let frases=["Programación avanzada","Desarrollo web","Analisis de datos","Sierra"]    
+
+let vocal=prompt("Ingrese la vocal a contar: ").toLowerCase()
+
+for(let i=0;i<frases.length;i++){
+    let fra=frases[i].toLowerCase()
+    let contador=0
+    
+    for(let j=0;j<fra.length;j++){
+        if(fra[j]==vocal){
+            contador+=1
+        }
+    }
+    console.log(frases[i]+" tiene "+ contador +" veces la "+ vocal)
+
+}
+
+
+}
+moyano()
+
+
+/*8.  Invertir los nombres de varios productos
+Dado un arreglo con nombres de productos, mostrar cada uno invertido.
+Entrada:
+[;Laptop;, ;Celular;, ;Tablet;]
+Salida:
+;Laptop; → ;potpaL;
+;Celular; → ;raluleC;
+;Tablet; → ;telbaT;*/
+
+function moyano(){
+    let productos=["Laptop","Celular","Tablet","Computadora"]
+    
+    for(let i=0;i<productos.length;i++){
+        let producto=productos[i]
+        let invertir=""
+    
+    for(let j=producto.length-1;j>=0;j--){
+        invertir+=producto[j]
+    }
+    console.log(productos[i]+" → "+invertir)
+    }
+    
+}
+moyano()
+
+
+/*9. Comparar longitudes de nombres de ciudades
+Dado un arreglo con nombres de ciudades, identificar cuál tiene más letras.
+Entrada:
+[;Milagro;, ;Guayaquil;, ;Quito;, ;Cuenca;]
+Salida:
+;La ciudad con más letras es ;Guayaquil; (9 letras).;
+*/
+
+function moyano(){
+
+
+let ciudades=["Milagro","Guayaquil","Quito","Cuenca"]
+
+let masLarga=ciudades[0]
+
+for(let i=0;i<ciudades.length;i++){
+    if(ciudades[i].length > masLarga.length){
+        masLarga=ciudades[i]
+    }
+}
+console.log("Ciudad con más letras es: "+masLarga+ " ("+masLarga.length+ " letras"+ ")")
+    
+}
+moyano()
+
+
+/* 10. Obtener iniciales de varios cargos profesionales
+Dado un arreglo con nombres de cargos profesionales, obtener las iniciales de cada
+uno.
+Entrada:
+[;Director General Académico;, ;Jefe de Laboratorio;, ;Asistente Administrativo;]
+Salida:
+;Director General Académico; → D.G.A.
+;Jefe de Laboratorio; → J.D.L.
+;Asistente Administrativo; → A.A.*/
+
+function moyano(){
+
+let cargos=["Director General Académico","Jefe de laboratorios","Asistente Administrativo"]
+
+for(let i=0;i<cargos.length;i++){
+    let cargo=cargos[i]
+    let iniciales=""
+
+for(let j=0;j<cargo.length;j++){
+    
+    if(j==0||cargo[j-1]==" "){
+    iniciales+=cargo[j].toUpperCase()+"."
+    }
+
+}
+console.log(cargos[i]+" → "+iniciales )
+}
+}
+moyano()
+
+//Bloque 3: Ejercicios Individuales con Ciclos
+
+
+/*11. Promedio de calificaciones mayores a 70
+Descripción:
+Dadas n calificaciones de estudiantes, calcular el promedio solo de aquellas que sean
+mayores o iguales a 70.
+Entrada / Proceso:
+ Ingresar la cantidad de calificaciones n.
+ Leer n notas dentro de un ciclo for.
+ Acumular y contar solo las notas ≥ 70.
+ Calcular el promedio correspondiente.
+Salida esperada:
+Ingrese número de calificaciones: 5
+Notas: 65, 80, 90, 50, 75
+Promedio de notas ≥ 70: 81.67
+*/
+
+let n=Number(prompt("Cuántas notas ingresarás?: "))
+let prom=0
+let sum=0
+let contador=0
+for(let i=1;i<=n;i++){
+    let nota=Number(prompt("Ingresa una nota: "))
+if(nota>=70){
+    sum+=nota
+    contador++
+    }
+}
+if(contador>0){
+    prom=sum/contador
+    console.log("Promedio >=70 "+ prom)
+}
+else{
+    console.log("Ninguna nota es mayor a 70")
+}
+
+
+/*12. Contar cuántos números negativos se ingresan
+Descripción:
+Ingresar n números y contar cuántos son negativos.
+Entrada / Proceso:
+ Leer n.
+ Usar un ciclo for o while para pedir los números.
+ Contar los valores menores a 0.
+
+Salida esperada:
+Ingrese cuántos números desea ingresar: 6
+Valores: 3, -5, 0, 7, -1, -8
+Cantidad de negativos: 3
+*/
+
+let n=Number(prompt("Cuántos números vas a ingresar?: "))
+let contador=0
+
+for(let i=1;i<=n;i++){
+    let valor=Number(prompt("Ingrese un valor: "))
+    if(valor<0){
+        contador++
+    }
+}
+console.log("Cantidad de negativos: "+ contador)
+
+
+
+/*13. Promedio de edades: mayores vs menores de edad
+Descripción:
+Dadas las edades de un grupo de personas, obtener el promedio de los mayores de
+edad (≥ 18 años) y de los menores de edad (&lt; 18 años).
+Entrada / Proceso:
+ Ingresar el número de personas n.
+ Leer las edades una por una con un ciclo.
+ Mantener contadores y acumuladores separados para mayores y menores.
+ Calcular los promedios respectivos.
+Salida esperada:
+Ingrese número de personas: 5
+Edades: 17, 20, 35, 15, 18
+Promedio de mayores de edad: 24.33
+Promedio de menores de edad: 16.00
+*/
+
+let n=Number(prompt("Cuántas personas ingresarás?: "))
+let contadorMayor=0
+let contadorMenor=0
+let promMayor=0
+let promMenor=0
+let mayor=0
+let menor=0
+for(let i=1;i<=n;i++){
+    let edad=Number(prompt("Ingrese una edad: "))
+if(edad>=18){
+    mayor+=edad
+    contadorMayor++
+}
+else{
+    menor+=edad
+    contadorMenor++
+}
+}
+if(contadorMayor>0){
+    console.log("Promedio de Mayores: "+mayor/contadorMayor)
+}
+else{
+    console.log("No hay suficientes mayores de edad")
+}
+if(contadorMenor>0){
+    console.log("Promedio de Menores: "+menor/contadorMenor)
+}
+else{
+     console.log("No hay suficientes menores de edad")
+}
+
+
+
+/*14. Mostrar la tabla de multiplicar de un número
+Descripción:
+Dado un solo número, mostrar su tabla de multiplicar del 1 al 10.
+Entrada / Proceso:
+ Ingresar el número.
+ Usar un ciclo for desde 1 hasta 10.
+ Mostrar el producto en cada iteración.
+Salida esperada:
+Ingrese un número: 4
+Tabla del 4:
+4 × 1 = 4
+4 × 2 = 8
+
+4 × 3 = 12
+…
+4 × 10 = 40
+*/
+
+let numero=Number(prompt("Ingrese un valor: "))
+let resultado=0
+console.log("Tabla del "+ numero)
+for(let i=1;i<=10;i++){
+    resultado=numero*i
+    console.log(numero+"x"+i+"= "+ resultado)
+}
+
+
+/*15. Promedio de números pares e impares
+Descripción:
+Ingresar n números y calcular el promedio de los números pares y de los números
+impares por separado.
+Entrada / Proceso:
+ Ingresar n.
+ Leer cada número dentro de un ciclo for.
+ Acumular por separado los pares (n % 2 == 0) y los impares (n % 2 != 0).
+ Calcular los promedios respectivos.
+Salida esperada:
+Ingrese cantidad de números: 6
+Valores: 2, 5, 8, 9, 4, 7
+Promedio de pares: 4.67
+Promedio de impares: 7.00
+*/
+
+
+let n=Number(prompt("Cuántos valores ingresarás?: "))
+let par=0, impar=0
+let promedioPar=0, promedioImpar=0
+let contadorPar=0, contadorImpar=0
+
+for(let i=0;i<n;i++){
+    let valor=Number(prompt("Ingrese un número: "))
+    if(valor%2==0){
+        par+=valor
+        contadorPar++
+        promedioPar=par/contadorPar
+    }
+    else{
+        impar+=valor
+        contadorImpar++
+        promedioImpar=impar/contadorImpar
+    }
+  }
+  if(contadorPar>0){
+      console.log("Promedio de pares: "+promedioPar)
+  }
+  else{
+      console.log("No hay suficientes pares")
+  }
+  if(contadorImpar>0){
+      console.log("Promedio de impares: "+promedioImpar)
+  }
+  else{
+      console.log("No hay suficientes impares")
+  }
+
+//Bloque 4: Versión con Arreglos (versión con arreglos del bloque 3)
+
+
+/*16. Promedio de calificaciones mayores a 70
+Descripción:
+Dada una lista de calificaciones, calcular el promedio solo de aquellas que sean
+mayores o iguales a 70.
+Entrada:
+calificaciones = [65, 80, 90, 50, 75]
+Proceso:
+ Recorrer la lista con un ciclo for.
+ Sumar y contar solo las calificaciones ≥ 70.
+ Calcular el promedio correspondiente.
+Salida esperada:
+Promedio de calificaciones ≥ 70: 81.67
+*/
+
+let notas=[65, 80, 90, 50, 75]
+let mayores=0
+let prom=0
+let contador=0
+for(let i=0;i<notas.length;i++){
+    if(notas[i]>=70){
+        mayores+=notas[i]
+        contador++
+        prom=mayores/contador
+    }
+}
+console.log("Promedio de notas >=70: "+prom)
+
+
+
+/*17. Contar números negativos en una lista
+Descripción:
+Dada una lista de números, contar cuántos son negativos.
+Entrada:
+numeros = [3, -5, 0, 7, -1, -8]
+Proceso:
+ Usar un ciclo for para recorrer la lista.
+ Contar los valores menores a 0.
+Salida esperada:
+Cantidad de números negativos: 3
+*/
+
+let numeros=[3, -5, 0, 7, -1, -9]
+let contador=0
+for(let i=0;i<numeros.length;i++){
+    if(numeros[i]<0){
+    contador++    
+    }
+}
+console.log("Cantidad de números negativos: "+contador)
+
+
+/*18. Promedio de edades: mayores vs menores de edad
+Descripción:
+Dada una lista con edades de personas, obtener el promedio de los mayores de edad
+(≥ 18) y de los menores de edad (&lt; 18).
+Entrada:
+edades = [17, 20, 35, 15, 18]
+Proceso:
+ Recorrer la lista con un ciclo for.
+ Separar acumuladores y contadores para mayores y menores.
+ Calcular los promedios correspondientes.
+Salida esperada:
+Promedio de mayores de edad: 24.33
+Promedio de menores de edad: 16.00
+*/
+
+let edades = [17, 20, 35, 15, 18]
+let mayor=0,  menor=0
+let promMayor=0,  promMenor=0
+let contadorMayor=0,  contadorMenor=0
+
+for(let i=0;i<edades.length;i++){
+    if(edades[i]>=18){
+        mayor+=edades[i]
+        contadorMayor++
+        promMayor=mayor/contadorMayor
+        }
+    else{
+        menor+=edades[i]
+        contadorMenor++
+        promMenor=menor/contadorMenor
+    }
+   
+}
+ if(contadorMayor>0){
+        console.log("Promedio de mayores: "+promMayor)
+    }
+    else{
+        console.log("No hay mayores de edad")
+    }
+    if(contadorMenor>0){
+        console.log("Promedio de menores: "+promMenor)
+    }
+    else{
+        console.log("No hay menores de edad")
+    }
+
+
+/*19. Mostrar tablas de multiplicar de varios números
+Descripción:
+Dada una lista de números, mostrar la tabla de multiplicar del 1 al 10 para cada uno.
+Entrada:
+numeros = [3, 5]
+
+Proceso:
+ Ciclo externo: recorrer cada número.
+ Ciclo interno: multiplicar del 1 al 10.
+Salida esperada:
+Tabla del 3:
+3, 6, 9, 12, 15, 18, 21, 24, 27, 30
+
+Tabla del 5:
+5, 10, 15, 20, 25, 30, 35, 40, 45, 50
+*/
+
+let numeros = [3, 5,2,4]
+let numero=0
+for(let i=0;i<numeros.length;i++){
+     numero=numeros[i]
+     let tabla=""
+ 
+for(let j=1;j<=10;j++){
+    tabla+=numero*j
+    if(j<10){
+        tabla+=", "
+    }
+}
+console.log("Tabla de "+ numeros[i]+": ")
+console.log(tabla)
+}
+
+
+/*20. Promedio de números pares e impares
+Descripción:
+Dada una lista de números, calcular el promedio de los pares y de los impares.
+Entrada:
+numeros = [2, 5, 8, 9, 4, 7]
+Proceso:
+ Recorrer el arreglo con un ciclo for.
+ Sumar y contar pares e impares por separado.
+ Calcular los promedios respectivos.
+Salida esperada:
+Promedio de pares: 4.67
+Promedio de impares: 7.00
+*/
+let numeros = [2, 5, 8, 9, 4, 7]
+let promPar=0, promImpar=0
+let contadorPar=0, contadorImpar=0
+let par=0, impar=0
+
+for(let i=0;i<numeros.length;i++){
+    if(numeros[i]%2==0){
+        par+=numeros[i]
+        contadorPar++
+        promPar=par/contadorPar
+    }
+    else{
+        impar+=numeros[i]
+        contadorImpar++
+        promImpar=impar/contadorImpar
+    }
+}
+if(contadorPar>0){
+    console.log("Promedio de pares: "+promPar)
+}
+else{
+    console.log("No hay números pares")
+}
+if(contadorImpar>0){
+    console.log("Promedio de impares: "+promImpar)
+}
+else{
+    console.log("No hay números impares")
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
